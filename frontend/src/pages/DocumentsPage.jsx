@@ -5,7 +5,7 @@ import DocumentUpload from '../components/documents/DocumentUpload'
 import DocumentCard from '../components/documents/DocumentCard'
 
 export default function DocumentsPage() {
-  const { documents, isLoading, error, addDocument, removeDocument } = useDocuments()
+  const { documents, isLoading, isWaking, error, addDocument, removeDocument } = useDocuments()
   const [deletingId, setDeletingId] = useState(null)
 
   async function handleDelete(id) {
@@ -31,7 +31,9 @@ export default function DocumentsPage() {
 
       <div className="mt-8 space-y-3">
         {isLoading ? (
-          <p className="text-sm text-slate-500">Loading…</p>
+          <p role="status" className="text-sm text-slate-500">
+            {isWaking ? 'Waking up the server… this can take about a minute.' : 'Loading…'}
+          </p>
         ) : error ? (
           <p className="text-sm text-red-400">Couldn't load documents. Is the backend running?</p>
         ) : documents.length === 0 ? (
